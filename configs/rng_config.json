@@ -1,0 +1,8 @@
+{
+  "paths": [
+    "data/rng/nist_beacon.csv",
+    "data/rng/anu_qrng.jsonl",
+    "data/rng/local_chacha.csv"
+  ],
+  "out_prefix": "reports/rng"
+}

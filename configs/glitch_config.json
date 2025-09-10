@@ -1,0 +1,7 @@
+{
+  "paths": [
+    "data/glitches/cloud_outages.csv",
+    "data/glitches/exchange_halts.csv"
+  ],
+  "out_prefix": "reports/glitches"
+}

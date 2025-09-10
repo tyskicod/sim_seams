@@ -1,0 +1,6 @@
+{
+  "paths": [
+    "data/metrology/codata_constants.csv"
+  ],
+  "out_prefix": "reports/metrology"
+}

@@ -1,0 +1,7 @@
+{
+  "paths": [
+    "data/sky/uhecr_events.csv",
+    "data/sky/icecube_events.csv"
+  ],
+  "out_prefix": "reports/sky"
+}

@@ -1,0 +1,36 @@
+name: simseams
+on:
+  push:
+    paths:
+      - 'data/**'
+      - 'configs/**'
+      - 'src/**'
+      - 'run_audit.py'
+      - 'requirements.txt'
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: |
+          python -m venv .venv
+          . .venv/bin/activate
+          pip install -r requirements.txt
+      - name: Run audits
+        run: |
+          . .venv/bin/activate
+          python run_audit.py rng --config configs/rng_config.json || true
+          python run_audit.py sky --config configs/sky_config.json || true
+          python run_audit.py metrology --config configs/metrology_config.json || true
+          python run_audit.py glitches --config configs/glitch_config.json || true
+      - name: Upload reports artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: simseams-reports
+          path: reports/**
